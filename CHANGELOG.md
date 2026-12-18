@@ -2,12 +2,26 @@
 
 All notable changes to `laravel-tags` will be documented in this file
 
+## 4.12.1 - 2026-12-18
+
+### Fixed
+
+- Accept strings, collections and single Tag models when assigning the tags attribute before saving a model.
+- Accept a single Tag model through the tags attribute on a saved model and through attachTags().
+- Preserve existing array handling, tag types, translations, ordering and query counts.
+
+Thanks to @codemaster844 for https://github.com/spatie/laravel-tags/pull/564!
+
+This patch is based on 4.12.0 and contains this fix plus CI/test-tool updates. Runtime dependency requirements are unchanged.
+
+**Full Changelog**: https://github.com/spatie/laravel-tags/compare/4.12.0...4.12.1
+
 ## 4.12.0 - 2026-06-20
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/spatie/laravel-tags/pull/556
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/spatie/laravel-tags/pull/559
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/spatie/laravel-tags/pull/556
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/spatie/laravel-tags/pull/559
 * perf: remove n+1 by @nandi95 in https://github.com/spatie/laravel-tags/pull/560
 
 ### New Contributors
@@ -26,9 +40,9 @@ All notable changes to `laravel-tags` will be documented in this file
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/spatie/laravel-tags/pull/552
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/spatie/laravel-tags/pull/549
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/spatie/laravel-tags/pull/548
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/spatie/laravel-tags/pull/552
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/laravel-tags/pull/549
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/laravel-tags/pull/548
 * Add support for spatie/eloquent-sortable v5 by @lloricode in https://github.com/spatie/laravel-tags/pull/553
 
 **Full Changelog**: https://github.com/spatie/laravel-tags/compare/4.10.1...4.10.2
@@ -37,11 +51,11 @@ All notable changes to `laravel-tags` will be documented in this file
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot[bot] in https://github.com/spatie/laravel-tags/pull/538
+* Bump dependabot/fetch-metadata from 2.3.0 to 2.4.0 by @dependabot\[bot\] in https://github.com/spatie/laravel-tags/pull/538
 * Update issue template by @AlexVanderbist in https://github.com/spatie/laravel-tags/pull/544
 * Update syncTagIds to public method by @mattbartel in https://github.com/spatie/laravel-tags/pull/547
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/spatie/laravel-tags/pull/542
-* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot[bot] in https://github.com/spatie/laravel-tags/pull/539
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/spatie/laravel-tags/pull/542
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/laravel-tags/pull/539
 
 ### New Contributors
 
