@@ -96,8 +96,12 @@ trait HasTags
 
     public function setTagsAttribute(string | array | ArrayAccess | Tag $tags)
     {
+        if (is_string($tags) || $tags instanceof Tag) {
+            $tags = [$tags];
+        }
+
         if (! $this->exists) {
-            $this->queuedTags = $tags;
+            $this->queuedTags = collect($tags)->all();
 
             return;
         }
@@ -195,7 +199,7 @@ trait HasTags
     {
         $className = static::getTagClassName();
 
-        $tags = collect($className::findOrCreate($tags, $type));
+        $tags = collect($className::findOrCreate($tags instanceof Tag ? [$tags] : $tags, $type));
 
         $this->tags()->syncWithoutDetaching($tags->pluck('id')->toArray());
 

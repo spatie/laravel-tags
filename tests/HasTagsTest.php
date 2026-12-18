@@ -82,6 +82,48 @@ it('can override tags via the tags mutator', function () {
     expect($this->testModel->tags)->toHaveCount(3);
 });
 
+it('can attach a tag via the tags mutator inside a static create method', function () {
+    $testModel = TestModel::create([
+        'name' => 'testModel',
+        'tags' => 'tag1',
+    ]);
+
+    expect($testModel->tags->pluck('name')->toArray())->toEqual(['tag1']);
+});
+
+it('can attach a collection of tags via the tags mutator inside a static create method', function () {
+    $testModel = TestModel::create([
+        'name' => 'testModel',
+        'tags' => collect(['tag1', 'tag2']),
+    ]);
+
+    expect($testModel->tags->pluck('name')->toArray())->toEqual(['tag1', 'tag2']);
+});
+
+it('can attach a tag model via the tags mutator', function () {
+    $tag = Tag::findOrCreate('tag1');
+
+    $testModel = TestModel::create([
+        'name' => 'testModel',
+        'tags' => $tag,
+    ]);
+
+    expect($testModel->tags->pluck('name')->toArray())->toEqual(['tag1']);
+
+    $this->testModel->tags = $tag;
+
+    expect($this->testModel->tags->pluck('name')->toArray())->toEqual(['tag1']);
+});
+
+it('can attach a single tag model via attachTags', function () {
+    $tag = Tag::findOrCreate('tag1');
+
+    $this->testModel->attachTags($tag);
+
+    expect($this->testModel->tags->pluck('name')->toArray())->toEqual(['tag1']);
+    expect(Tag::count())->toBe(1);
+});
+
 
 it('can attach multiple tags', function () {
     $this->testModel->attachTags(['test1', 'test2']);
